@@ -6,6 +6,6 @@
   "ManagerVersion": "0.27.0",
   "AssemblyName": "QuickQuit.dll",
   "EntryMethod": "QuickQuit.Main.Load",
-  "HomePage": "",
-  "Repository": ""
+  "HomePage": "https://github.com/TMname1/QuickQuit",
+  "Repository": "https://github.com/TMname1/QuickQuit/releases/latest/download/Repository.json"
 }

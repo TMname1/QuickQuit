@@ -16,7 +16,8 @@ QuickQuit/
 ├── Main.cs            # Mod 入口 + 详情面板按钮
 ├── Info.json          # UMM 清单（Author=TMname1, AssemblyName=QuickQuit.dll）
 └── Scripts/
-    └── build.bat      # 编译，并生成 out\QuickQuit\ 成品文件夹
+    ├── build.bat      # 编译，并生成 out\QuickQuit\ 成品文件夹
+    └── release.bat    # 构建 → 打包 zip → 输入版本号 → 发布 GitHub Release
 ```
 
 ## 前置要求
@@ -47,6 +48,27 @@ out\QuickQuit\
 1. 启动游戏，按 `Ctrl+F10` 打开 UMM。
 2. 在列表里找到「Quick Quit (快速退出)」，确认已勾选启用。
 3. 点击该 Mod 打开详情面板，点击「退出游戏」按钮即可退出。
+
+## 发布 Release（含 UMM 自动更新）
+
+运行 `Scripts\release.bat`，它会依次完成：
+
+1. 询问版本号（如 `1.1.0`）；
+2. 把 `Info.json` 里的 `Version` 改成该版本；
+3. 编译；
+4. 打包 `out\QuickQuit.zip`；
+5. 生成 `out\Repository.json`（UMM 自动更新清单）；
+6. 用 `gh` 创建 GitHub Release `v<版本号>`，同时上传 zip 和 Repository.json。
+
+`Info.json` 的 `Repository` 字段已指向：
+
+```
+https://github.com/TMname1/QuickQuit/releases/latest/download/Repository.json
+```
+
+UMM 会读取这个文件来判断是否有新版本，从而实现**自动更新**（玩家在 UMM 里点一下即可升级）。
+
+> 前置：需要已安装并登录 `gh` CLI（`gh auth status` 可查）。发布前建议先 `git commit` 当前代码；release.bat 会改动 `Info.json` 的版本号，发布后记得把这个改动也提交。
 
 ## 常见问题：双击 build.bat 没反应 / 窗口一闪而过
 
