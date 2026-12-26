@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net48</TargetFramework>
+        <OutputType>Library</OutputType>
+        <RootNamespace>QuickQuit</RootNamespace>
+        <AssemblyName>QuickQuit</AssemblyName>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+        <EnableDefaultItems>false</EnableDefaultItems>
+        <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+
+        <!--
+          游戏托管程序集目录（含 mscorlib 等 Mono BCL，以及 UnityEngine/UnityModManager/0Harmony）。
+          默认指向本机 Steam 安装路径；如需改路径，构建时用 -p:GameManagedPath="你的路径" 覆盖即可。
+        -->
+        <GameManagedPath Condition="'$(GameManagedPath)' == ''">D:\Steam\steamapps\common\A Dance of Fire and Ice\A Dance of Fire and Ice_Data\Managed</GameManagedPath>
+
+        <!-- 用游戏自带的 Mono BCL 编译，避免额外安装 .NET Framework 4.8 开发包 -->
+        <FrameworkPathOverride>$(GameManagedPath)</FrameworkPathOverride>
+        <EnableFrameworkPathOverride>false</EnableFrameworkPathOverride>
+        <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <DebugType>pdbonly</DebugType>
+        <Optimize>true</Optimize>
+        <DefineConstants>TRACE</DefineConstants>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <!-- 递归引用游戏目录下的全部托管 DLL（UnityModManager.dll / 0Harmony.dll 位于 Managed\UnityModManager 子目录） -->
+        <Reference Include="$(GameManagedPath)\**\*.dll">
+            <HintPath>%(FullPath)</HintPath>
+        </Reference>
+    </ItemGroup>
+
+    <ItemGroup>
+        <Compile Include="**\*.cs" Exclude="bin\**\*.cs;obj\**\*.cs" />
+        <Content Include="*.md" />
+    </ItemGroup>
+</Project>
