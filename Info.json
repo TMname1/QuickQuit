@@ -2,7 +2,7 @@
   "Id": "QuickQuit",
   "DisplayName": "Quick Quit (快速退出)",
   "Author": "TMname1",
-  "Version": "1.0.0",
+  "Version": "1.0.1",
   "ManagerVersion": "0.27.0",
   "AssemblyName": "QuickQuit.dll",
   "EntryMethod": "QuickQuit.Main.Load",
