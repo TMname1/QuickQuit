@@ -15,18 +15,17 @@ if errorlevel 1 (
     exit /b 1
 )
 
-rem Prepare the distributable mod folder out\QuickQuit.
+rem Prepare the distributable mod files directly under out\ (no extra subfolder).
 if exist "%ROOT%\out\QuickQuit" rmdir /s /q "%ROOT%\out\QuickQuit"
 if not exist "%ROOT%\out" mkdir "%ROOT%\out"
-mkdir "%ROOT%\out\QuickQuit"
 
-copy /Y "%ROOT%\bin\Release\QuickQuit.dll" "%ROOT%\out\QuickQuit\" >nul
-copy /Y "%ROOT%\Info.json" "%ROOT%\out\QuickQuit\" >nul
+copy /Y "%ROOT%\bin\Release\QuickQuit.dll" "%ROOT%\out\" >nul
+copy /Y "%ROOT%\Info.json" "%ROOT%\out\" >nul
 
 echo.
 echo Build succeeded.
-echo Output mod folder: %ROOT%\out\QuickQuit
-echo Copy the "QuickQuit" folder into the game's "Mods" folder to install manually.
+echo Output files: %ROOT%\out\QuickQuit.dll and %ROOT%\out\Info.json
+echo Copy these two files into the game's "Mods\QuickQuit" folder to install manually.
 echo.
 pause
 endlocal
